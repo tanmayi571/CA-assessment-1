@@ -1,0 +1,39 @@
+# Direct Mapped Cache Simulation
+
+cache_lines = 8
+cache = [None] * cache_lines
+
+access_sequence = [3, 11, 3, 19, 11, 27, 3]
+
+hits = 0
+misses = 0
+
+print("Block\tLine\tStatus\tCache Contents")
+
+for block in access_sequence:
+
+    # Calculate cache line
+    line = block % cache_lines
+
+    # Check HIT or MISS
+    if cache[line] == block:
+        status = "HIT"
+        hits += 1
+    else:
+        status = "MISS"
+        misses += 1
+
+        # Replace cache content
+        cache[line] = block
+
+    print(block, "\t", line, "\t", status, "\t", cache)
+
+# Calculate hit ratio
+total_accesses = len(access_sequence)
+hit_ratio = hits / total_accesses
+
+print("\nTotal Accesses:", total_accesses)
+print("Total Hits:", hits)
+print("Total Misses:", misses)
+print("Hit Ratio:", hit_ratio)
+print("Hit Ratio Percentage:", hit_ratio * 100, "%")
